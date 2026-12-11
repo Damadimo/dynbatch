@@ -9,7 +9,7 @@ all-MiniLM-L6-v2.
 writes data/sentences.txt, one sentence per line, and data/sentences.tok, the
 same sentences as token IDs from [CLS] to [SEP]. Each sentence is 8 to 32
 tokens, so none is cut short. The book is public domain, from Project
-Gutenberg. This runs on a laptop, since the devcontainer doesn't have the
+Gutenberg. The output is committed, so building the project doesn't need the
 tokenizers package.
 """
 

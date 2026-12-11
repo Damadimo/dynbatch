@@ -1,6 +1,6 @@
 #!/bin/sh
 # Builds everything twice and runs the tests. The last line is
-# ALL LAB 6 TESTS PASSED, and only if every test passed.
+# ALL TESTS PASSED, and only if every test passed.
 #
 # The normal build runs all three tests. The ThreadSanitizer build runs
 # test_queue and test_fail, which drive the server against the fake model
@@ -83,4 +83,4 @@ if [ -n "$failed" ]; then
   exit 1
 fi
 echo
-echo 'ALL LAB 6 TESTS PASSED'
+echo 'ALL TESTS PASSED'

@@ -2,7 +2,7 @@
 
 A model server in C and pthreads that groups waiting requests into one call to the model. Client threads submit sentences, and the server returns an embedding for each one from [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2), run through the ONNX Runtime C API.
 
-Batching is a tradeoff: a bigger batch finishes more requests per second, but early requests wait for it to fill. This project builds the server and measures when that wait pays off.
+Batching is a tradeoff: a bigger batch finishes more requests per second, but early requests wait for it to fill. dynbatch makes that tradeoff with two settings, a batch size and a wait limit, and includes the benchmarks that show when it pays off. With 32 clients, batching takes one worker from 290 to 486 requests per second.
 
 ## How it works
 
@@ -38,10 +38,16 @@ Each number is the median of three 5-second runs from `tools/sweep.sh`, in a 6-C
 
 ## Build and run
 
-You need Linux (x86-64 or arm64) with gcc, meson, ninja, curl and Python 3. On a Mac, use a Linux container.
+You need Linux on x86-64 or arm64. On a Mac, use a Linux container such as `debian:trixie`. On Debian, as root:
 
 ```sh
-cd dynbatch
+apt install build-essential meson curl git python3
+```
+
+Then:
+
+```sh
+git clone https://github.com/Damadimo/dynbatch && cd dynbatch
 tools/get_model.sh                        # downloads ONNX Runtime and the model once
 meson setup build && meson compile -C build
 tools/test.sh                             # runs the tests, also under ThreadSanitizer
@@ -60,4 +66,4 @@ If the ThreadSanitizer tests exit with status 66, run `sudo sysctl -w vm.mmap_rn
 
 ## Credits
 
-Built by Adam Abdalla and Srijit Iyer for ECE344 (Operating Systems) at the University of Toronto.
+Built by Adam Abdalla and Srijit Iyer.

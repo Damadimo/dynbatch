@@ -13,7 +13,7 @@ MODEL_SHA256=6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452
 case "$(uname -s)-$(uname -m)" in
   Linux-x86_64) arch=linux-x64 ;;
   Linux-aarch64) arch=linux-arm64 ;;
-  *) echo "get_model.sh: run this in the course devcontainer" >&2; exit 1 ;;
+  *) echo "get_model.sh: needs Linux on x86-64 or arm64" >&2; exit 1 ;;
 esac
 
 # Downloads $1 to $3 and checks that its SHA-256 is $2. The file only appears
@@ -28,8 +28,7 @@ mkdir -p third_party
 
 # ONNX Runtime's C library ships as a NuGet package, a zip file with the
 # headers and a build for each platform. We keep the headers and our
-# platform's shared libraries. The devcontainer has no unzip, so Python
-# extracts them.
+# platform's shared libraries. Python extracts them, so unzip isn't needed.
 ort=third_party/onnxruntime
 if [ ! -e "$ort" ]; then
   echo "Downloading ONNX Runtime $ORT_VERSION"
